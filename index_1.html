@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday CEO - Tanmoy Khanta</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 600% 600%;
+      animation: bgAnimation 15s ease infinite;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Arial', sans-serif;
+    }
+
+    @keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #fff;
+      text-align: center;
+      opacity: 0;
+      line-height: 1.5em;
+      animation: fadeIn 3s ease-in-out forwards;
+      animation-delay: 2s;
+      text-shadow: 0 0 20px #ff4081, 0 0 40px #ff4081;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .final-message, .thanks-message {
+      font-size: 2.5rem;
+      color: gold;
+      text-align: center;
+      margin-top: 20px;
+      text-shadow: 0 0 20px gold, 0 0 40px orange;
+      display: none;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #ff4081, #ffeb3b);
+      color: black;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff4081;
+      transition: transform 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .balloon {
+      position: absolute;
+      width: 50px;
+      height: 70px;
+      border-radius: 50%;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) scale(1); opacity: 1; }
+      to { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="wish">
+    🎂 Happy Birthday CEO 🎂<br>
+    Tanmoy Khanta<br>
+    Wishing You Success & Happiness Always 🎉
+  </h1>
+  
+  <button id="surpriseBtn">🎁 Surprise Me</button>
+  
+  <div id="finalMsg" class="final-message">🎉 Happy Birthday CEO - Tanmoy Khanta 🎉</div>
+  <div id="thanksMsg" class="thanks-message">🙏 Thank You 🙏</div>
+
+  <!-- Audio -->
+  <audio id="music" loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="fireworksSound">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_27cb23c6eb.mp3?filename=fireworks.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const button = document.getElementById('surpriseBtn');
+    const music = document.getElementById('music');
+    const fireworksSound = document.getElementById('fireworksSound');
+    const wish = document.getElementById('wish');
+    const finalMsg = document.getElementById('finalMsg');
+    const thanksMsg = document.getElementById('thanksMsg');
+
+    button.addEventListener('click', () => {
+      // Hide button
+      button.style.display = "none";
+
+      // Play music and fireworks sound
+      music.play();
+      fireworksSound.play();
+
+      // Balloons floating
+      for (let i = 0; i < 25; i++) {
+        let balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 10000);
+      }
+
+      // Fireworks burst
+      for (let i = 0; i < 30; i++) {
+        let firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.left = Math.random() * 100 + "vw";
+        firework.style.top = Math.random() * 100 + "vh";
+        firework.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+        document.body.appendChild(firework);
+        setTimeout(() => firework.remove(), 1000);
+      }
+
+      // Show main animated text
+      wish.style.opacity = 1;
+
+      // After animation, show final static message
+      setTimeout(() => {
+        wish.style.display = "none";
+        finalMsg.style.display = "block";
+      }, 8000);
+
+      // Show "Thank You"
+      setTimeout(() => {
+        finalMsg.style.display = "none";
+        thanksMsg.style.display = "block";
+      }, 11000);
+
+      // Try to auto close after Thank You
+      setTimeout(() => {
+        window.open('', '_self').close();
+      }, 14000);
+    });
+  </script>
+
+</body>
+</html>
+
